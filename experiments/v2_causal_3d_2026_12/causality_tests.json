@@ -1,0 +1,80 @@
+{
+  "prefix_checks": [
+    {
+      "t": 0,
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "t": 1,
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "t": 7,
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "t": 31,
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "t": 63,
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "t": 95,
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "t": 120,
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "t": 126,
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "threshold": 1e-06,
+  "max_error": 0.0,
+  "heads": [
+    "stage2",
+    "boundary1",
+    "stage1"
+  ],
+  "batch": 3,
+  "window": 128,
+  "carry_prefix": true,
+  "held_keep_and_preemption": true,
+  "oneshot_rearm": true
+}

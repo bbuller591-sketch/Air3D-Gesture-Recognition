@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "three_frame_confirmation": true,
+  "zin_zoom_factor": 1.28,
+  "zot_reverses_zoom": true,
+  "held_oneshot_latch": true,
+  "disabled_control_hint": true,
+  "low_confidence_hint": true,
+  "low_quality_hint": true
+}

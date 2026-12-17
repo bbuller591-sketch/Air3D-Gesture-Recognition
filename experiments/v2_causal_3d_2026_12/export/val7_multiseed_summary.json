@@ -1,0 +1,386 @@
+{
+  "title": "Three-seed validation-only summary for six causal backbones",
+  "evaluation": {
+    "split": "val7",
+    "videos": 28,
+    "non_nog_events": 728,
+    "tolerance": 0,
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "aggregation": "mean and sample standard deviation across training seeds",
+    "scope": "validation metrics only; no test52 metrics are included or recomputed"
+  },
+  "metric_units": {
+    "micro_f1": "fraction",
+    "macro9": "fraction",
+    "la14": "fraction",
+    "la9": "fraction",
+    "fp_min": "false activations per minute",
+    "median_ms": "milliseconds"
+  },
+  "architectures": {
+    "causal_gru": {
+      "seed_results": [
+        {
+          "seed": 42,
+          "micro_f1": 0.7358757062146892,
+          "macro9": 0.7797392384318139,
+          "la14": 0.671263243005854,
+          "la9": 0.7447639661925376,
+          "fp_min": 2.647968217334238,
+          "median_ms": 333.3333333333333,
+          "source": "experiments/v2_causal_3d_2026_12/arch_benchmarks/summary_s42.json"
+        },
+        {
+          "seed": 123,
+          "micro_f1": 0.7281903388608507,
+          "macro9": 0.7599485153647767,
+          "la14": 0.6601584886560257,
+          "la9": 0.7350074319999133,
+          "fp_min": 2.4418389549070216,
+          "median_ms": 366.6666666666667,
+          "source": "experiments/v2_causal_3d_2026_12/arch_benchmarks/summary_s123.json"
+        },
+        {
+          "seed": 2026,
+          "micro_f1": 0.7311522048364154,
+          "macro9": 0.7645085685151014,
+          "la14": 0.6659279235633917,
+          "la9": 0.752163688441884,
+          "fp_min": 2.6003999260048802,
+          "median_ms": 333.3333333333333,
+          "source": "experiments/v2_causal_3d_2026_12/arch_benchmarks/summary_s2026.json"
+        }
+      ],
+      "aggregate": {
+        "micro_f1": {
+          "mean": 0.7317394166373185,
+          "sample_sd": 0.003876187703814347
+        },
+        "macro9": {
+          "mean": 0.768065440770564,
+          "sample_sd": 0.010363719653690921
+        },
+        "la14": {
+          "mean": 0.6657832184084238,
+          "sample_sd": 0.005553791225722643
+        },
+        "la9": {
+          "mean": 0.743978362211445,
+          "sample_sd": 0.008605066181442007
+        },
+        "fp_min": {
+          "mean": 2.5634023660820464,
+          "sample_sd": 0.10793022184439255
+        },
+        "median_ms": {
+          "mean": 344.44444444444446,
+          "sample_sd": 19.24500897298755
+        }
+      }
+    },
+    "causal_tcn": {
+      "seed_results": [
+        {
+          "seed": 42,
+          "micro_f1": 0.7065446868402533,
+          "macro9": 0.7284999839175176,
+          "la14": 0.655127594992127,
+          "la9": 0.7079382710021809,
+          "fp_min": 3.0285145479690985,
+          "median_ms": 316.66666666666663,
+          "source": "experiments/v2_causal_3d_2026_12/eval/M1_s42_carry1_dual/summary.json"
+        },
+        {
+          "seed": 123,
+          "micro_f1": 0.7285513361462729,
+          "macro9": 0.7735439798234051,
+          "la14": 0.6590324328563246,
+          "la9": 0.7230910067376233,
+          "fp_min": 2.7906730913223106,
+          "median_ms": 400.0,
+          "source": "experiments/v2_causal_3d_2026_12/eval/M1_s123_carry1_dual/summary.json"
+        },
+        {
+          "seed": 2026,
+          "micro_f1": 0.731638418079096,
+          "macro9": 0.7861760429248307,
+          "la14": 0.6732219436283476,
+          "la9": 0.7598510616367761,
+          "fp_min": 2.6955365086635954,
+          "median_ms": 333.3333333333333,
+          "source": "experiments/v2_causal_3d_2026_12/eval/M1_s2026_carry1_dual/summary.json"
+        }
+      ],
+      "aggregate": {
+        "micro_f1": {
+          "mean": 0.7222448136885408,
+          "sample_sd": 0.013684042019967193
+        },
+        "macro9": {
+          "mean": 0.7627400022219177,
+          "sample_sd": 0.030317922004382897
+        },
+        "la14": {
+          "mean": 0.6624606571589331,
+          "sample_sd": 0.009521864551862793
+        },
+        "la9": {
+          "mean": 0.7302934464588601,
+          "sample_sd": 0.026695333137486146
+        },
+        "fp_min": {
+          "mean": 2.838241382651668,
+          "sample_sd": 0.17150991347420785
+        },
+        "median_ms": {
+          "mean": 350.0,
+          "sample_sd": 44.095855184409864
+        }
+      }
+    },
+    "causal_conformer": {
+      "seed_results": [
+        {
+          "seed": 42,
+          "micro_f1": 0.7181208053691275,
+          "macro9": 0.7516854894583722,
+          "la14": 0.6148398700369144,
+          "la9": 0.6812038212414153,
+          "fp_min": 3.599334043921389,
+          "median_ms": 333.3333333333333,
+          "source": "experiments/v2_causal_3d_2026_12/arch_benchmarks/summary_s42.json"
+        },
+        {
+          "seed": 123,
+          "micro_f1": 0.6997900629811057,
+          "macro9": 0.6944933567661883,
+          "la14": 0.6308417319316334,
+          "la9": 0.7041117403899358,
+          "fp_min": 3.187075519066957,
+          "median_ms": 366.6666666666667,
+          "source": "experiments/v2_causal_3d_2026_12/supplement_multiseed_2026_12_16/causal_conformer_s123/benchmark_result.json"
+        },
+        {
+          "seed": 2026,
+          "micro_f1": 0.7119831814996496,
+          "macro9": 0.7353542025673172,
+          "la14": 0.6420620097836848,
+          "la9": 0.7011423309355641,
+          "fp_min": 3.0285145479690985,
+          "median_ms": 366.6666666666667,
+          "source": "experiments/v2_causal_3d_2026_12/supplement_multiseed_2026_12_16/causal_conformer_s2026/benchmark_result.json"
+        }
+      ],
+      "aggregate": {
+        "micro_f1": {
+          "mean": 0.7099646832832942,
+          "sample_sd": 0.00933058306919117
+        },
+        "macro9": {
+          "mean": 0.7271776829306259,
+          "sample_sd": 0.029459745679435052
+        },
+        "la14": {
+          "mean": 0.6292478705840775,
+          "sample_sd": 0.013680881499179719
+        },
+        "la9": {
+          "mean": 0.6954859641889718,
+          "sample_sd": 0.012457489855815863
+        },
+        "fp_min": {
+          "mean": 3.271641370319148,
+          "sample_sd": 0.29465617529302274
+        },
+        "median_ms": {
+          "mean": 355.55555555555554,
+          "sample_sd": 19.24500897298755
+        }
+      }
+    },
+    "causal_transformer": {
+      "seed_results": [
+        {
+          "seed": 42,
+          "micro_f1": 0.6842857142857143,
+          "macro9": 0.7135891360275423,
+          "la14": 0.6354088526871778,
+          "la9": 0.7117662934392259,
+          "fp_min": 3.06022674218867,
+          "median_ms": 400.0,
+          "source": "experiments/v2_causal_3d_2026_12/arch_benchmarks/summary_s42.json"
+        },
+        {
+          "seed": 123,
+          "micro_f1": 0.6867977528089888,
+          "macro9": 0.6990723619649645,
+          "la14": 0.6337417690865966,
+          "la9": 0.6812470841606181,
+          "fp_min": 3.282212101725672,
+          "median_ms": 366.6666666666667,
+          "source": "experiments/v2_causal_3d_2026_12/supplement_multiseed_2026_12_16/causal_transformer_s123/benchmark_result.json"
+        },
+        {
+          "seed": 2026,
+          "micro_f1": 0.6931659693165969,
+          "macro9": 0.7075514221061486,
+          "la14": 0.6344267725979549,
+          "la9": 0.6750187156202194,
+          "fp_min": 3.3139242959452435,
+          "median_ms": 366.6666666666667,
+          "source": "experiments/v2_causal_3d_2026_12/supplement_multiseed_2026_12_16/causal_transformer_s2026/benchmark_result.json"
+        }
+      ],
+      "aggregate": {
+        "micro_f1": {
+          "mean": 0.6880831454704334,
+          "sample_sd": 0.004577543890991178
+        },
+        "macro9": {
+          "mean": 0.7067376400328851,
+          "sample_sd": 0.0072925210485165265
+        },
+        "la14": {
+          "mean": 0.6345257981239097,
+          "sample_sd": 0.0008379418081971362
+        },
+        "la9": {
+          "mean": 0.6893440310733545,
+          "sample_sd": 0.019666380726298838
+        },
+        "fp_min": {
+          "mean": 3.2187877132865284,
+          "sample_sd": 0.13823024988104757
+        },
+        "median_ms": {
+          "mean": 377.77777777777777,
+          "sample_sd": 19.245008972987513
+        }
+      }
+    },
+    "causal_lstm": {
+      "seed_results": [
+        {
+          "seed": 42,
+          "micro_f1": 0.6632428466617755,
+          "macro9": 0.691076261689284,
+          "la14": 0.6007260234292254,
+          "la9": 0.6535826850676475,
+          "fp_min": 2.9016657710908116,
+          "median_ms": 433.3333333333333,
+          "source": "experiments/v2_causal_3d_2026_12/arch_benchmarks/summary_s42.json"
+        },
+        {
+          "seed": 123,
+          "micro_f1": 0.6775568181818182,
+          "macro9": 0.7216049597853612,
+          "la14": 0.614238051904308,
+          "la9": 0.6818373042997106,
+          "fp_min": 3.218787713286529,
+          "median_ms": 400.0,
+          "source": "experiments/v2_causal_3d_2026_12/supplement_multiseed_2026_12_16/causal_lstm_s123/benchmark_result.json"
+        },
+        {
+          "seed": 2026,
+          "micro_f1": 0.7000677048070413,
+          "macro9": 0.7112378739146762,
+          "la14": 0.6301385006618997,
+          "la9": 0.6961483796070261,
+          "fp_min": 3.6786145294703183,
+          "median_ms": 333.3333333333333,
+          "source": "experiments/v2_causal_3d_2026_12/supplement_multiseed_2026_12_16/causal_lstm_s2026/benchmark_result.json"
+        }
+      ],
+      "aggregate": {
+        "micro_f1": {
+          "mean": 0.6802891232168783,
+          "sample_sd": 0.01856385365322078
+        },
+        "macro9": {
+          "mean": 0.7079730317964404,
+          "sample_sd": 0.015524005520583622
+        },
+        "la14": {
+          "mean": 0.6150341919984778,
+          "sample_sd": 0.014722392248809425
+        },
+        "la9": {
+          "mean": 0.6771894563247948,
+          "sample_sd": 0.021660135179711347
+        },
+        "fp_min": {
+          "mean": 3.2663560046158864,
+          "sample_sd": 0.3906525310833916
+        },
+        "median_ms": {
+          "mean": 388.88888888888886,
+          "sample_sd": 50.91750772173156
+        }
+      }
+    },
+    "causal_stgcn": {
+      "seed_results": [
+        {
+          "seed": 42,
+          "micro_f1": 0.6513249651324965,
+          "macro9": 0.7150189175037045,
+          "la14": 0.5929562489599436,
+          "la9": 0.660622606299298,
+          "fp_min": 3.7896072092388193,
+          "median_ms": 333.3333333333333,
+          "source": "experiments/v2_causal_3d_2026_12/arch_benchmarks/summary_s42.json"
+        },
+        {
+          "seed": 123,
+          "micro_f1": 0.6727145847871598,
+          "macro9": 0.7402143169965067,
+          "la14": 0.6180654797218835,
+          "la9": 0.6511790840738209,
+          "fp_min": 3.5359096554822456,
+          "median_ms": 366.6666666666667,
+          "source": "experiments/v2_causal_3d_2026_12/supplement_multiseed_2026_12_16/causal_stgcn_s123/benchmark_result.json"
+        },
+        {
+          "seed": 2026,
+          "micro_f1": 0.6895585143658024,
+          "macro9": 0.7426494341617201,
+          "la14": 0.6221284742898042,
+          "la9": 0.6747474747474748,
+          "fp_min": 3.282212101725672,
+          "median_ms": 366.6666666666667,
+          "source": "experiments/v2_causal_3d_2026_12/supplement_multiseed_2026_12_16/causal_stgcn_s2026/benchmark_result.json"
+        }
+      ],
+      "aggregate": {
+        "micro_f1": {
+          "mean": 0.6711993547618196,
+          "sample_sd": 0.019161759138090016
+        },
+        "macro9": {
+          "mean": 0.7326275562206438,
+          "sample_sd": 0.015298057621797919
+        },
+        "la14": {
+          "mean": 0.6110500676572105,
+          "sample_sd": 0.015800844518629727
+        },
+        "la9": {
+          "mean": 0.6621830550401979,
+          "sample_sd": 0.01186142950664995
+        },
+        "fp_min": {
+          "mean": 3.5359096554822456,
+          "sample_sd": 0.25369755375657377
+        },
+        "median_ms": {
+          "mean": 355.55555555555554,
+          "sample_sd": 19.24500897298755
+        }
+      }
+    }
+  }
+}

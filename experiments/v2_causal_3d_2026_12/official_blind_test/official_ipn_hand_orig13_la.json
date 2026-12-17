@@ -1,0 +1,46 @@
+{
+  "M0_s42_orig": {
+    "la_official_weighted": 0.1668185961713765,
+    "la_macro52": 0.17303529803529802
+  },
+  "M1_s42_dual": {
+    "la_official_weighted": 0.5560619872379216,
+    "la_macro52": 0.5582334332334333
+  },
+  "M1_s123_dual": {
+    "la_official_weighted": 0.5870556061987238,
+    "la_macro52": 0.5893273393273394
+  },
+  "M1_s2026_dual": {
+    "la_official_weighted": 0.6308113035551504,
+    "la_macro52": 0.6332417582417583
+  },
+  "CausalGRU_s42_dual": {
+    "la_official_weighted": 0.6280765724703737,
+    "la_macro52": 0.6301198801198802
+  },
+  "CausalGRU_s123_dual": {
+    "la_official_weighted": 0.6162260711030082,
+    "la_macro52": 0.6186729936729937
+  },
+  "CausalGRU_s2026_dual": {
+    "la_official_weighted": 0.6463081130355515,
+    "la_macro52": 0.6482267732267732
+  },
+  "CausalLSTM_s42_dual": {
+    "la_official_weighted": 0.536918869644485,
+    "la_macro52": 0.5400432900432901
+  },
+  "CausalSTGCN_s42_dual": {
+    "la_official_weighted": 0.47310847766636277,
+    "la_macro52": 0.475857475857476
+  },
+  "CausalTrans_s42_dual": {
+    "la_official_weighted": 0.6326344576116683,
+    "la_macro52": 0.6350732600732601
+  },
+  "CausalConf_s42_dual": {
+    "la_official_weighted": 0.5378304466727438,
+    "la_macro52": 0.5405427905427906
+  }
+}

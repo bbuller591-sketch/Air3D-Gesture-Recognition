@@ -1,0 +1,375 @@
+{
+  "n_videos": 52,
+  "n_subjects": 13,
+  "total_15fps_frames": 106302,
+  "total_positive_frames": 73786,
+  "positive_missed_frames": 6189,
+  "positive_miss_rate": 0.08387770037676524,
+  "elapsed_seconds": 362.7,
+  "videos": [
+    {
+      "video": "1CM1_1_R_#217",
+      "n_frames": 1994,
+      "positive": 1297,
+      "missed": 36,
+      "mean_ms": 12.726520538330078
+    },
+    {
+      "video": "1CM1_1_R_#218",
+      "n_frames": 1892,
+      "positive": 1341,
+      "missed": 45,
+      "mean_ms": 12.476805686950684
+    },
+    {
+      "video": "1CM1_1_R_#219",
+      "n_frames": 1961,
+      "positive": 1400,
+      "missed": 104,
+      "mean_ms": 12.842223167419434
+    },
+    {
+      "video": "1CM1_1_R_#220",
+      "n_frames": 1945,
+      "positive": 1393,
+      "missed": 75,
+      "mean_ms": 12.610858917236328
+    },
+    {
+      "video": "1CM1_2_R_#221",
+      "n_frames": 1898,
+      "positive": 989,
+      "missed": 126,
+      "mean_ms": 11.73134708404541
+    },
+    {
+      "video": "1CM1_2_R_#222",
+      "n_frames": 1838,
+      "positive": 1068,
+      "missed": 203,
+      "mean_ms": 13.44379711151123
+    },
+    {
+      "video": "1CM1_2_R_#223",
+      "n_frames": 2006,
+      "positive": 1038,
+      "missed": 136,
+      "mean_ms": 12.495798110961914
+    },
+    {
+      "video": "1CM1_2_R_#224",
+      "n_frames": 1922,
+      "positive": 1085,
+      "missed": 152,
+      "mean_ms": 12.794204711914062
+    },
+    {
+      "video": "1CM1_3_R_#225",
+      "n_frames": 2130,
+      "positive": 1633,
+      "missed": 39,
+      "mean_ms": 10.66281795501709
+    },
+    {
+      "video": "1CM1_3_R_#226",
+      "n_frames": 2398,
+      "positive": 1781,
+      "missed": 248,
+      "mean_ms": 12.580122947692871
+    },
+    {
+      "video": "1CM1_3_R_#227",
+      "n_frames": 2528,
+      "positive": 2008,
+      "missed": 211,
+      "mean_ms": 12.114723205566406
+    },
+    {
+      "video": "1CM1_3_R_#228",
+      "n_frames": 2095,
+      "positive": 1734,
+      "missed": 167,
+      "mean_ms": 11.843955993652344
+    },
+    {
+      "video": "1CM42_15_R_#197",
+      "n_frames": 2062,
+      "positive": 1616,
+      "missed": 699,
+      "mean_ms": 16.109651565551758
+    },
+    {
+      "video": "1CM42_15_R_#198",
+      "n_frames": 2233,
+      "positive": 1800,
+      "missed": 626,
+      "mean_ms": 14.833113670349121
+    },
+    {
+      "video": "1CM42_15_R_#199",
+      "n_frames": 2122,
+      "positive": 1556,
+      "missed": 426,
+      "mean_ms": 14.0133695602417
+    },
+    {
+      "video": "1CM42_15_R_#200",
+      "n_frames": 2292,
+      "positive": 1833,
+      "missed": 500,
+      "mean_ms": 13.954911231994629
+    },
+    {
+      "video": "1CM42_30_R_#145",
+      "n_frames": 1880,
+      "positive": 1419,
+      "missed": 24,
+      "mean_ms": 10.024239540100098
+    },
+    {
+      "video": "1CM42_30_R_#146",
+      "n_frames": 1877,
+      "positive": 1456,
+      "missed": 75,
+      "mean_ms": 10.256948471069336
+    },
+    {
+      "video": "1CM42_30_R_#147",
+      "n_frames": 1846,
+      "positive": 1535,
+      "missed": 54,
+      "mean_ms": 10.114684104919434
+    },
+    {
+      "video": "1CM42_30_R_#148",
+      "n_frames": 1836,
+      "positive": 1461,
+      "missed": 75,
+      "mean_ms": 10.286218643188477
+    },
+    {
+      "video": "1CM42_31_R_#129",
+      "n_frames": 2022,
+      "positive": 1699,
+      "missed": 166,
+      "mean_ms": 10.629134178161621
+    },
+    {
+      "video": "1CM42_31_R_#130",
+      "n_frames": 2233,
+      "positive": 1618,
+      "missed": 24,
+      "mean_ms": 9.776670455932617
+    },
+    {
+      "video": "1CM42_31_R_#131",
+      "n_frames": 2113,
+      "positive": 1486,
+      "missed": 19,
+      "mean_ms": 9.84980583190918
+    },
+    {
+      "video": "1CM42_31_R_#132",
+      "n_frames": 2206,
+      "positive": 1528,
+      "missed": 15,
+      "mean_ms": 9.815526008605957
+    },
+    {
+      "video": "1CV12_12_R_#89",
+      "n_frames": 2198,
+      "positive": 1422,
+      "missed": 149,
+      "mean_ms": 12.802772521972656
+    },
+    {
+      "video": "1CV12_12_R_#90",
+      "n_frames": 2362,
+      "positive": 1639,
+      "missed": 167,
+      "mean_ms": 12.700353622436523
+    },
+    {
+      "video": "1CV12_12_R_#91",
+      "n_frames": 2233,
+      "positive": 1387,
+      "missed": 101,
+      "mean_ms": 12.681827545166016
+    },
+    {
+      "video": "1CV12_12_R_#92",
+      "n_frames": 2386,
+      "positive": 1452,
+      "missed": 142,
+      "mean_ms": 14.135764122009277
+    },
+    {
+      "video": "1CV12_15_R_#101",
+      "n_frames": 1812,
+      "positive": 1111,
+      "missed": 18,
+      "mean_ms": 9.990898132324219
+    },
+    {
+      "video": "1CV12_15_R_#102",
+      "n_frames": 1872,
+      "positive": 1121,
+      "missed": 27,
+      "mean_ms": 9.878077507019043
+    },
+    {
+      "video": "1CV12_15_R_#103",
+      "n_frames": 1817,
+      "positive": 1156,
+      "missed": 18,
+      "mean_ms": 9.819340705871582
+    },
+    {
+      "video": "1CV12_15_R_#104",
+      "n_frames": 2024,
+      "positive": 1269,
+      "missed": 23,
+      "mean_ms": 9.959234237670898
+    },
+    {
+      "video": "1CV12_21_R_#109",
+      "n_frames": 2388,
+      "positive": 1615,
+      "missed": 113,
+      "mean_ms": 11.871700286865234
+    },
+    {
+      "video": "1CV12_21_R_#110",
+      "n_frames": 2246,
+      "positive": 1566,
+      "missed": 199,
+      "mean_ms": 12.910829544067383
+    },
+    {
+      "video": "1CV12_21_R_#111",
+      "n_frames": 2342,
+      "positive": 1630,
+      "missed": 155,
+      "mean_ms": 11.820223808288574
+    },
+    {
+      "video": "1CV12_21_R_#112",
+      "n_frames": 2427,
+      "positive": 1678,
+      "missed": 204,
+      "mean_ms": 12.147082328796387
+    },
+    {
+      "video": "4CM11_13_R_#29",
+      "n_frames": 1921,
+      "positive": 1209,
+      "missed": 39,
+      "mean_ms": 10.207266807556152
+    },
+    {
+      "video": "4CM11_13_R_#30",
+      "n_frames": 1977,
+      "positive": 1312,
+      "missed": 31,
+      "mean_ms": 9.955188751220703
+    },
+    {
+      "video": "4CM11_13_R_#31",
+      "n_frames": 1973,
+      "positive": 1192,
+      "missed": 38,
+      "mean_ms": 10.196624755859375
+    },
+    {
+      "video": "4CM11_13_R_#32",
+      "n_frames": 1941,
+      "positive": 1231,
+      "missed": 29,
+      "mean_ms": 10.088815689086914
+    },
+    {
+      "video": "4CM11_18_R_#45",
+      "n_frames": 1832,
+      "positive": 1428,
+      "missed": 27,
+      "mean_ms": 10.81040096282959
+    },
+    {
+      "video": "4CM11_18_R_#46",
+      "n_frames": 1870,
+      "positive": 1497,
+      "missed": 28,
+      "mean_ms": 10.854715347290039
+    },
+    {
+      "video": "4CM11_18_R_#47",
+      "n_frames": 1846,
+      "positive": 1471,
+      "missed": 35,
+      "mean_ms": 10.77487850189209
+    },
+    {
+      "video": "4CM11_18_R_#48",
+      "n_frames": 1849,
+      "positive": 1508,
+      "missed": 27,
+      "mean_ms": 10.426385879516602
+    },
+    {
+      "video": "4CM11_20_R_#41",
+      "n_frames": 1873,
+      "positive": 1206,
+      "missed": 61,
+      "mean_ms": 10.05551528930664
+    },
+    {
+      "video": "4CM11_20_R_#42",
+      "n_frames": 1872,
+      "positive": 1294,
+      "missed": 70,
+      "mean_ms": 9.452568054199219
+    },
+    {
+      "video": "4CM11_20_R_#43",
+      "n_frames": 2003,
+      "positive": 1413,
+      "missed": 53,
+      "mean_ms": 9.31083869934082
+    },
+    {
+      "video": "4CM11_20_R_#44",
+      "n_frames": 2060,
+      "positive": 1521,
+      "missed": 122,
+      "mean_ms": 10.098962783813477
+    },
+    {
+      "video": "4CM11_24_L_#61",
+      "n_frames": 2013,
+      "positive": 1183,
+      "missed": 24,
+      "mean_ms": 10.445642471313477
+    },
+    {
+      "video": "4CM11_24_L_#62",
+      "n_frames": 1876,
+      "positive": 1101,
+      "missed": 20,
+      "mean_ms": 9.715524673461914
+    },
+    {
+      "video": "4CM11_24_L_#63",
+      "n_frames": 2000,
+      "positive": 1185,
+      "missed": 13,
+      "mean_ms": 9.544260025024414
+    },
+    {
+      "video": "4CM11_24_L_#64",
+      "n_frames": 1960,
+      "positive": 1215,
+      "missed": 11,
+      "mean_ms": 14.797514915466309
+    }
+  ]
+}

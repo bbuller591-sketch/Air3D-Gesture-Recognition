@@ -1,0 +1,7 @@
+{
+  "kind": "M1",
+  "carry": true,
+  "gate": "dual",
+  "criterion": "highest seed42 strict micro event F1; ties by lower FP/min then higher core macro F1",
+  "seed": 42
+}

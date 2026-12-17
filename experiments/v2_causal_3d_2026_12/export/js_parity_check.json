@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "fixture": "synthetic",
+  "feature_dim": 169,
+  "carry_presence": [
+    0.5,
+    0.25,
+    0
+  ],
+  "missing_velocity_zero": true,
+  "no_carry_path": true,
+  "three_frame_confirmation": true,
+  "one_euro_filter": true
+}

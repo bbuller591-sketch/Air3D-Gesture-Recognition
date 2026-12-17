@@ -1,0 +1,9 @@
+# Versions on the original Amax experiment machine, not automatically installed.
+# PyTorch is deliberately excluded: choose a binary compatible with USTC A100 driver.
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib
+pandas
+Pillow
+opencv-python-headless

@@ -1,0 +1,22 @@
+# Raw datasets and generated caches
+data/raw/
+data/processed/
+**/*.npz
+**/__pycache__/
+*.pyc
+*.log
+.DS_Store
+
+# Large training checkpoints and third-party weights
+*.pt
+*.pth
+
+# Personal webcam demo media: review before public upload
+report_handoff_2026_12/
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv

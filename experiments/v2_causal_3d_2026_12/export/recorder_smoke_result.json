@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "camera": {
+    "readyState": 4,
+    "paused": false,
+    "hasStream": true,
+    "width": 640,
+    "height": 480
+  },
+  "recording": {
+    "recording": true,
+    "status": "正在同步录制：摄像头 + 21 点骨架 + 3D 场景 + 识别状态（跟随实时推理帧率，无音频）。",
+    "timer": "00:34",
+    "frames": 31,
+    "hookCalls": 31,
+    "recorderState": "recording",
+    "frameTime": 2.399999976158142,
+    "visibility": "visible",
+    "focus": true,
+    "track": {
+      "aspectRatio": 1.7777777777777777,
+      "frameRate": 0,
+      "height": 540,
+      "resizeMode": "none",
+      "width": 960
+    },
+    "trackState": "live",
+    "trackEnded": false,
+    "manual": true,
+    "preview": true,
+    "sourceStatus": "摄像头运行 · 目标 15FPS",
+    "videoPaused": false,
+    "videoReadyState": 4,
+    "videoTracks": [
+      {
+        "state": "live",
+        "enabled": true,
+        "muted": false
+      }
+    ]
+  },
+  "result": {
+    "result": {
+      "mimeType": "video/webm;codecs=vp8",
+      "bytes": 208971,
+      "fileName": "air3d-smoke-test.webm",
+      "width": 960,
+      "height": 540,
+      "nominalFps": 15,
+      "syncMode": "per_inference_frame",
+      "chunks": 1,
+      "dataEvents": 1,
+      "renderedFrames": 32,
+      "lastFrameDrawMs": 2.200000047683716,
+      "manualFrameCapture": true,
+      "trackStateAtStop": "ended",
+      "trackEnded": false,
+      "hookCalls": 33,
+      "recorderState": "inactive",
+      "trackSettings": {
+        "aspectRatio": 1.7777777777777777,
+        "frameRate": 0,
+        "height": 540,
+        "resizeMode": "none",
+        "width": 960
+      }
+    },
+    "status": "录制完成，可以下载合成视频。 文件大小：204 KB",
+    "downloadDisabled": false,
+    "sceneFrames": 33
+  },
+  "media": {
+    "duration": 32.713392,
+    "readyState": 4,
+    "currentTime": 2.821415,
+    "width": 960,
+    "height": 540
+  },
+  "errors": [],
+  "resources": 22
+}

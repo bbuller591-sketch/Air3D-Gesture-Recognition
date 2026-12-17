@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "test": "headless Chromium fake-camera browser demo and recorder smoke",
+  "entry": "browser_demo/air3d_live/index.html",
+  "http_status": 200,
+  "camera": {
+    "source": "Chromium fake camera",
+    "ready_state": 4,
+    "stream_live": true,
+    "input_width": 640,
+    "input_height": 480
+  },
+  "recording": {
+    "rendered_frames": 32,
+    "recorder_hook_calls": 33,
+    "bytes": 208971,
+    "mime_type": "video/webm;codecs=vp8",
+    "output_width": 960,
+    "output_height": 540,
+    "nominal_fps": 15,
+    "sync_mode": "per_inference_frame"
+  },
+  "decoded_media": {
+    "duration_seconds": 32.713392,
+    "ready_state": 4,
+    "width": 960,
+    "height": 540
+  },
+  "resource_count": 22,
+  "javascript_errors": [],
+  "privacy": {
+    "fake_camera_only": true,
+    "device_ids_removed": true,
+    "recorded_media_file_saved": false
+  }
+}

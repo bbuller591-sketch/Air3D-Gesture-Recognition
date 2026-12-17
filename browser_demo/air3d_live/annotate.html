@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>手势录像与逐帧标注台 · Air-3D Inspector</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f3;color:#162b37;font:14px 'Inter',system-ui,-apple-system,sans-serif}
+header{padding:18px 3vw;background:#132b37;color:#eef9fa;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;font-weight:600}
+header span{color:#a4c2ca;font-size:13px}
+header a{color:#c4f0f3;text-decoration:none;font-weight:500;padding:6px 12px;border:1px solid #487382;border-radius:6px;margin-left:auto}
+header a:hover{background:#1d4252}
+main{max-width:1460px;margin:0 auto;padding:18px 3vw;display:grid;grid-template-columns:380px 1fr;gap:18px}
+.panel{background:#fff;border:1px solid #d3dfe2;border-radius:10px;padding:16px;margin-bottom:16px}
+h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sub{font-size:12px;color:#5a707c;line-height:1.6;margin:6px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+button,select,input[type=text]{font:inherit;padding:7px 11px;border:1px solid #b8cdd2;border-radius:6px;background:#fff;color:#162b37;cursor:pointer}
+button:hover:not(:disabled){background:#f1f7f8;border-color:#7ea4ae}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:#166c7a;color:#fff;border-color:#166c7a}
+button.primary:hover:not(:disabled){background:#115763}
+button.danger{background:#c84038;color:#fff;border-color:#c84038}
+button.danger:hover:not(:disabled){background:#a7322b}
+button.active{background:#132b37;color:#fff;border-color:#132b37}
+.vbox{position:relative;aspect-ratio:4/3;background:#0f1d27;border-radius:8px;overflow:hidden}
+.vbox video{width:100%;height:100%;object-fit:contain;display:block}
+.rec-badge{position:absolute;top:10px;left:10px;background:rgba(200,45,35,.92);color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;display:none;align-items:center;gap:6px}
+.rec-badge.on{display:inline-flex}
+.dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.chk{font-size:12px;padding:5px 8px;border:1px solid #e0eaec;border-radius:6px;background:#f8fbfc;display:flex;justify-content:space-between}
+.chk.done{border-color:#68b8a8;background:#eaf7f4;color:#0f5c52;font-weight:600}
+.timebar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 12px;background:#f4f8f9;border-radius:8px;margin:10px 0;font-variant-numeric:tabular-nums}
+.timebar strong{font-size:17px;color:#12606d}
+input[type=range]{width:100%;margin:6px 0;accent-color:#166c7a}
+.timeline{position:relative;height:30px;background:#e8f0f2;border-radius:6px;overflow:hidden;margin:6px 0 12px;cursor:pointer;border:1px solid #d3dfe2}
+.tl-seg{position:absolute;top:3px;bottom:3px;border-radius:4px;font-size:10px;color:#fff;padding:0 4px;line-height:22px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;opacity:.92}
+.tl-seg:hover{opacity:1;outline:2px solid #132b37}
+.tl-cur{position:absolute;top:0;bottom:0;width:2px;background:#d9382e;pointer-events:none;z-index:5}
+.tl-draft{position:absolute;top:0;bottom:0;background:rgba(22,108,122,.28);border-left:2px solid #166c7a;border-right:2px solid #166c7a;pointer-events:none;z-index:4}
+.cls-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+.cls-btn{padding:8px 6px;font-size:12px;text-align:left;display:flex;justify-content:space-between;align-items:center;border-radius:6px}
+.cls-btn kbd{font-size:10px;background:#eef3f5;color:#4a606c;padding:1px 5px;border-radius:3px}
+.cls-btn.active kbd{background:rgba(255,255,255,.2);color:#fff}
+.mark-box{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;background:#f6fafb;border:1px solid #d6e4e7;border-radius:8px;padding:10px 12px;margin:10px 0}
+.mark-item small{display:block;color:#5a707c;font-size:11px}
+.mark-item strong{font-size:15px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 6px;border-bottom:1px solid #e9f0f2;text-align:left;font-variant-numeric:tabular-nums}
+th{color:#5a707c;font-weight:600;background:#f8fbfc}
+.pill{display:inline-block;padding:2px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600}
+.eval-box{background:#f7fbfb;border:1px solid #cde0e3;border-radius:8px;padding:12px;margin-top:10px;font-size:12px}
+.warn{color:#b44910;font-weight:600}
+.ok{color:#116b58;font-weight:600}
+@media(max-width:960px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>手势录像与逐帧标注台</h1>
+  <span>录制本人真实摄像头视频 · 手动标起止帧 · 导出标准数据集格式（不触碰官方测试集）</span>
+  <a href="./index.html">← 返回 Air-3D 实时演示</a>
+</header>
+<main>
+  <section>
+    <div class="panel">
+      <h2>① 录制或导入视频</h2>
+      <div class="vbox">
+        <video id="recVideo" muted playsinline autoplay></video>
+        <div id="recBadge" class="rec-badge"><span class="dot"></span><span id="recTimer">00:00.0</span></div>
+      </div>
+      <div class="row">
+        <button id="btnCam">开启预览</button>
+        <button id="btnRec" class="danger" disabled>开始录制</button>
+        <button id="btnStopRec" disabled>停止并载入标注</button>
+      </div>
+      <div class="row">
+        <label style="font-size:12px"><input id="recMirror" type="checkbox" checked> 预览镜像（录像仍保持非镜像原始坐标）</label>
+      </div>
+      <div class="row">
+        <label style="font-size:12px">或导入本地视频：
+          <input id="fileVideo" type="file" accept="video/*" style="max-width:210px">
+        </label>
+      </div>
+      <p id="recStatus" class="sub">建议：保持平时测试坐姿，每个核心手势做 1–2 遍，动作之间自然停顿 1–2 秒（总长 30–60 秒最佳）。</p>
+      <div class="row">
+        <button id="btnDlVideo" class="primary" disabled>下载录像文件</button>
+        <button id="btnCloseCam" disabled>关闭摄像头</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>核心 9 类标注进度</h2>
+      <p class="sub">已标注的片段会自动点亮，方便核对是否每个手势都覆盖到。</p>
+      <div id="checklist" class="checklist"></div>
+    </div>
+
+    <div class="panel">
+      <h2>快捷键速查</h2>
+      <p class="sub">
+        <b>Space</b> 播放/暂停 · <b>← / →</b> 逐帧微调 (±1/30s)<br>
+        <b>Shift + ← / →</b> 快进/退 0.5 秒 · <b>A</b> 设起点 · <b>S</b> 设终点<br>
+        <b>1–9</b> 快速选核心手势 · <b>Enter</b> 添加片段 · <b>P</b> 预演当前区间
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel">
+      <h2>
+        <span>② 逐帧标注工作区</span>
+        <span style="font-size:12px;font-weight:400;color:#5a707c">
+          <label><input id="annMirror" type="checkbox"> 标注画面镜像（仅视觉）</label>
+          &nbsp;倍速
+          <select id="speedSel" style="padding:3px 6px">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1.0x</option>
+          </select>
+        </span>
+      </h2>
+      <div class="vbox" style="max-height:380px">
+        <video id="annVideo" playsinline preload="auto"></video>
+      </div>
+      <div class="timebar">
+        <div>当前帧（30FPS基准）：<strong id="curFrame">—</strong> <span id="curTime" style="color:#5a707c">0.000 s</span></div>
+        <div style="font-size:12px;color:#5a707c">总长：<span id="totInfo">尚未载入视频</span></div>
+      </div>
+      <input id="scrubber" type="range" min="0" max="1" step="0.001" value="0" disabled>
+      <div id="timeline" class="timeline" title="点击时间轴可跳转">
+        <div id="tlDraft" class="tl-draft" style="display:none"></div>
+        <div id="tlCur" class="tl-cur" style="left:0%"></div>
+      </div>
+      <div class="row">
+        <button id="btnBackBig" disabled>-0.5s</button>
+        <button id="btnBack1" disabled>-1帧</button>
+        <button id="btnPlay" class="primary" disabled>播放 / 暂停</button>
+        <button id="btnFwd1" disabled>+1帧</button>
+        <button id="btnFwdBig" disabled>+0.5s</button>
+        <button id="btnPreviewSeg" disabled>预演当前区间 [P]</button>
+      </div>
+      <div class="mark-box">
+        <div class="mark-item">
+          <small>动作起点 (Start)</small>
+          <strong id="startDisplay">未设置</strong>
+          <button id="btnSetStart" style="margin-top:4px;padding:4px 8px;font-size:12px" disabled>设为起点 [A]</button>
+        </div>
+        <div class="mark-item">
+          <small>动作终点 (End)</small>
+          <strong id="endDisplay">未设置</strong>
+          <button id="btnSetEnd" style="margin-top:4px;padding:4px 8px;font-size:12px" disabled>设为终点 [S]</button>
+        </div>
+        <div>
+          <button id="btnAddSeg" class="primary" style="padding:11px 16px" disabled>添加该标注段 [Enter]</button>
+        </div>
+      </div>
+      <div style="font-size:12px;font-weight:600;color:#415965;margin-top:8px">选择手势类别（核心 9 类，可按键盘 1–9）：</div>
+      <div id="coreGrid" class="cls-grid"></div>
+      <details style="margin-top:6px">
+        <summary class="sub" style="cursor:pointer">展开其他 5 类手势 &amp; NOG 干扰段标注</summary>
+        <div id="otherGrid" class="cls-grid"></div>
+      </details>
+      <p id="annMsg" class="sub"></p>
+    </div>
+
+    <div class="panel">
+      <h2>
+        <span>③ 已标注片段（<span id="segCount">0</span> 段）</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap">
+          <label style="font-size:12px;font-weight:400;padding:5px 9px;border:1px solid #b8cdd2;border-radius:6px;cursor:pointer;background:#fff">
+            导入JSON续标<input id="fileJson" type="file" accept="application/json" style="display:none">
+          </label>
+          <button id="btnExportJson" class="primary" disabled>导出标注 JSON</button>
+          <button id="btnExportTxt" disabled>导出 IPN TXT</button>
+          <button id="btnClearSegs" disabled>清空标注</button>
+        </span>
+      </h2>
+      <div style="max-height:240px;overflow:auto">
+        <table>
+          <thead><tr><th>#</th><th>类别</th><th>起点帧(秒)</th><th>终点帧(秒)</th><th>时长</th><th>操作</th></tr></thead>
+          <tbody id="segBody"><tr><td colspan="6" class="sub">暂无标注片段</td></tr></tbody>
+        </table>
+      </div>
+      <div class="eval-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <b>可选 · 浏览器内直接用 M1 / M0 评测你标好的片段</b>
+          <div style="display:flex;gap:6px;align-items:center">
+            <select id="evalModel" style="padding:4px 8px;font-size:12px">
+              <option value="m1">M1 推荐 · 保持+双门控</option>
+              <option value="m0">M0 旧基线+旧门控</option>
+            </select>
+            <button id="btnRunEval" class="primary" style="padding:5px 10px;font-size:12px" disabled>开始离线逐帧评测</button>
+          </div>
+        </div>
+        <p id="evalOut" class="sub" style="margin-bottom:0">录完并标好起止帧后，可直接点此查看模型在你这段录像上命中/漏检/误触了哪些手势；也可把下载的录像和 JSON 放到服务器 <code>experiments/v2_causal_3d_2026_12/user_webcam_eval/</code> 让我帮你深度分析。</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="./assets/ort/ort.min.js"></script>
+<script src="./assets/hands/hands.js"></script>
+<script type="module">
+import {PoseFeatures, DualGate, LegacyGate} from './logic.mjs';
+
+const $ = id => document.getElementById(id);
+const FPS_REF = 30;
+const CLASSES = [
+  {id:1, code:'P1F', name:'单指指向', core:true, key:'1', color:'#1b7a8c'},
+  {id:2, code:'P2F', name:'双指指向', core:true, key:'2', color:'#2364aa'},
+  {id:5, code:'TUP', name:'向上甩动', core:true, key:'3', color:'#8a4baf'},
+  {id:6, code:'TDN', name:'向下甩动', core:true, key:'4', color:'#b84b8a'},
+  {id:7, code:'TLT', name:'向左甩动', core:true, key:'5', color:'#d96b27'},
+  {id:8, code:'TRT', name:'向右甩动', core:true, key:'6', color:'#c48a12'},
+  {id:9, code:'OP2', name:'张开两次', core:true, key:'7', color:'#2a8c5f'},
+  {id:12, code:'ZIN', name:'放大手势', core:true, key:'8', color:'#3b7dd8'},
+  {id:13, code:'ZOT', name:'缩小手势', core:true, key:'9', color:'#6c5ce7'},
+  {id:3, code:'C1F', name:'单指点击', core:false, color:'#7a8b94'},
+  {id:4, code:'C2F', name:'双指点击', core:false, color:'#6d7e87'},
+  {id:10, code:'2C1', name:'单指双击', core:false, color:'#5e707a'},
+  {id:11, code:'2C2', name:'双指双击', core:false, color:'#51626c'},
+  {id:14, code:'GRB', name:'抓取', core:false, color:'#8d6e63'},
+  {id:0, code:'NOG', name:'无手势/自然干扰', core:false, color:'#95a5a6'},
+];
+const BY_ID = Object.fromEntries(CLASSES.map(c => [c.id, c]));
+
+let camStream = null, recorder = null, recChunks = [], recStartMs = 0, recTimerId = null;
+let recordedBlob = null, recordedExt = 'webm', videoName = 'webcam_capture';
+let videoUrl = null, durationS = 0, previewStopAt = null;
+let selectedClass = 1, draftStart = null, draftEnd = null, segments = [];
+
+const recVideo = $('recVideo'), annVideo = $('annVideo'), scrubber = $('scrubber');
+const toFrame = t => Math.max(1, Math.round(t * FPS_REF) + 1);
+const fmtT = t => (Number.isFinite(t) ? t.toFixed(3) : '0.000') + 's';
+const fmtClock = ms => {
+  const s = ms / 1000, m = Math.floor(s / 60), r = (s % 60).toFixed(1).padStart(4, '0');
+  return String(m).padStart(2, '0') + ':' + r;
+};
+
+function buildClassButtons() {
+  const coreEl = $('coreGrid'), otherEl = $('otherGrid');
+  coreEl.innerHTML = ''; otherEl.innerHTML = '';
+  for (const c of CLASSES) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cls-btn' + (c.id === selectedClass ? ' active' : '');
+    b.dataset.cid = c.id;
+    b.innerHTML = `<span><b style="color:${c.id===selectedClass?'#fff':c.color}">${c.code}</b> ${c.name}</span>${c.key ? `<kbd>${c.key}</kbd>` : ''}`;
+    b.onclick = () => selectClass(c.id);
+    (c.core ? coreEl : otherEl).appendChild(b);
+  }
+}
+function selectClass(id) {
+  selectedClass = id;
+  buildClassButtons();
+}
+
+function renderChecklist() {
+  const counts = {};
+  for (const s of segments) counts[s.class_id] = (counts[s.class_id] || 0) + 1;
+  $('checklist').innerHTML = CLASSES.filter(c => c.core).map(c => {
+    const n = counts[c.id] || 0;
+    return `<div class="chk ${n > 0 ? 'done' : ''}"><span>${c.code} ${c.name}</span><span>${n > 0 ? '✓ ' + n + '段' : '0段'}</span></div>`;
+  }).join('');
+}
+
+function updateDraftUI() {
+  $('startDisplay').textContent = draftStart === null ? '未设置' : `帧 ${toFrame(draftStart)} (${fmtT(draftStart)})`;
+  $('endDisplay').textContent = draftEnd === null ? '未设置' : `帧 ${toFrame(draftEnd)} (${fmtT(draftEnd)})`;
+  const ok = durationS > 0 && draftStart !== null && draftEnd !== null && draftEnd > draftStart;
+  $('btnAddSeg').disabled = !ok;
+  $('btnPreviewSeg').disabled = !ok;
+  const dl = $('tlDraft');
+  if (ok && durationS > 0) {
+    dl.style.display = 'block';
+    dl.style.left = (draftStart / durationS * 100) + '%';
+    dl.style.width = ((draftEnd - draftStart) / durationS * 100) + '%';
+  } else {
+    dl.style.display = 'none';
+  }
+}
+
+function renderSegments() {
+  segments.sort((a, b) => a.start_s - b.start_s || a.end_s - b.end_s);
+  $('segCount').textContent = segments.length;
+  const hasSegs = segments.length > 0;
+  $('btnExportJson').disabled = !hasSegs;
+  $('btnExportTxt').disabled = !hasSegs;
+  $('btnClearSegs').disabled = !hasSegs;
+  $('btnRunEval').disabled = !(hasSegs && durationS > 0);
+  renderChecklist();
+
+  const tl = $('timeline');
+  for (const el of [...tl.querySelectorAll('.tl-seg')]) el.remove();
+  if (durationS > 0) {
+    segments.forEach((s, idx) => {
+      const c = BY_ID[s.class_id] || {code:String(s.class_id), color:'#555'};
+      const div = document.createElement('div');
+      div.className = 'tl-seg';
+      div.style.left = (s.start_s / durationS * 100) + '%';
+      div.style.width = Math.max(0.6, (s.end_s - s.start_s) / durationS * 100) + '%';
+      div.style.background = c.color;
+      div.textContent = c.code;
+      div.title = `#${idx+1} ${c.code} ${c.name}: 帧 ${s.start_frame}–${s.end_frame} (${s.start_s.toFixed(2)}s–${s.end_s.toFixed(2)}s)`;
+      div.onclick = e => { e.stopPropagation(); jumpTo(s.start_s); };
+      tl.appendChild(div);
+    });
+  }
+
+  const body = $('segBody');
+  if (!hasSegs) {
+    body.innerHTML = '<tr><td colspan="6" class="sub">暂无标注片段</td></tr>';
+    return;
+  }
+  body.innerHTML = '';
+  segments.forEach((s, i) => {
+    const c = BY_ID[s.class_id] || {code:String(s.class_id), name:'', color:'#555'};
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${i+1}</td>
+      <td><span class="pill" style="background:${c.color}">${c.code}</span> ${c.name}</td>
+      <td>${s.start_frame} (${s.start_s.toFixed(2)}s)</td>
+      <td>${s.end_frame} (${s.end_s.toFixed(2)}s)</td>
+      <td>${(s.end_s - s.start_s).toFixed(2)}s</td>
+      <td>
+        <button data-op="play" style="padding:3px 6px;font-size:11px">回放</button>
+        <button data-op="del" style="padding:3px 6px;font-size:11px;color:#b8322a">删</button>
+      </td>`;
+    tr.querySelector('[data-op=play]').onclick = () => previewRange(s.start_s, s.end_s);
+    tr.querySelector('[data-op=del]').onclick = () => { segments.splice(i, 1); saveLocal(); renderSegments(); };
+    body.appendChild(tr);
+  });
+}
+
+function saveLocal() {
+  try { localStorage.setItem('air3d_ann_draft', JSON.stringify({videoName, segments})); } catch {}
+}
+
+function setAnnotateControls(enabled) {
+  for (const id of ['scrubber','btnBackBig','btnBack1','btnPlay','btnFwd1','btnFwdBig','btnSetStart','btnSetEnd']) {
+    $(id).disabled = !enabled;
+  }
+}
+
+function syncTimeUI() {
+  const t = annVideo.currentTime || 0;
+  $('curFrame').textContent = toFrame(t);
+  $('curTime').textContent = fmtT(t);
+  if (durationS > 0) {
+    scrubber.value = Math.min(durationS, t).toFixed(3);
+    $('tlCur').style.left = Math.min(100, t / durationS * 100) + '%';
+  }
+  if (previewStopAt !== null && t >= previewStopAt) {
+    annVideo.pause();
+    previewStopAt = null;
+  }
+}
+
+function jumpTo(t) {
+  if (!durationS) return;
+  previewStopAt = null;
+  annVideo.pause();
+  annVideo.currentTime = Math.max(0, Math.min(durationS, t));
+  syncTimeUI();
+}
+
+function previewRange(s, e) {
+  if (!durationS) return;
+  annVideo.currentTime = s;
+  previewStopAt = e;
+  annVideo.play();
+}
+
+async function loadBlobToAnnotator(blob, name, fallbackDurS = 0) {
+  if (videoUrl) URL.revokeObjectURL(videoUrl);
+  videoUrl = URL.createObjectURL(blob);
+  videoName = name.replace(/\.[^.]+$/, '');
+  annVideo.pause();
+  annVideo.src = videoUrl;
+  await new Promise((res, rej) => {
+    annVideo.onloadedmetadata = res;
+    annVideo.onerror = () => rej(new Error('视频解码失败'));
+    annVideo.load();
+  });
+  if (!Number.isFinite(annVideo.duration) || annVideo.duration <= 0) {
+    await new Promise(res => {
+      const done = () => { annVideo.removeEventListener('timeupdate', done); annVideo.removeEventListener('seeked', done); res(); };
+      annVideo.addEventListener('timeupdate', done);
+      annVideo.addEventListener('seeked', done);
+      annVideo.currentTime = 1e7;
+    });
+  }
+  durationS = (Number.isFinite(annVideo.duration) && annVideo.duration > 0) ? annVideo.duration : fallbackDurS;
+  annVideo.currentTime = 0;
+  annVideo.playbackRate = Number($('speedSel').value);
+  scrubber.max = durationS.toFixed(3);
+  $('totInfo').textContent = `${durationS.toFixed(2)} s · 约 ${toFrame(durationS)} 帧 (30FPS)`;
+  setAnnotateControls(true);
+  draftStart = null; draftEnd = null;
+  updateDraftUI();
+  renderSegments();
+  syncTimeUI();
+  $('annMsg').textContent = `已载入视频「${name}」，拖动进度条或按 ← / → 逐帧定位，按 A 设起点、S 设终点、Enter 添加。`;
+}
+
+function applyMirrors() {
+  recVideo.style.transform = $('recMirror').checked ? 'scaleX(-1)' : 'none';
+  annVideo.style.transform = $('annMirror').checked ? 'scaleX(-1)' : 'none';
+}
+$('recMirror').onchange = applyMirrors;
+$('annMirror').onchange = applyMirrors;
+applyMirrors();
+
+$('btnCam').onclick = async () => {
+  try {
+    if (camStream) camStream.getTracks().forEach(t => t.stop());
+    camStream = await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}}, audio:false});
+    recVideo.srcObject = camStream;
+    await recVideo.play();
+    $('btnRec').disabled = false;
+    $('btnCloseCam').disabled = false;
+    $('recStatus').textContent = '摄像头就绪（640×480），点「开始录制」即可录手势。';
+  } catch (e) {
+    $('recStatus').textContent = '无法打开摄像头：' + e;
+  }
+};
+
+$('btnCloseCam').onclick = () => {
+  if (recorder && recorder.state === 'recording') recorder.stop();
+  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+  recVideo.srcObject = null;
+  $('btnRec').disabled = true; $('btnStopRec').disabled = true; $('btnCloseCam').disabled = true;
+  $('recStatus').textContent = '摄像头已关闭。';
+};
+
+$('btnRec').onclick = () => {
+  if (!camStream) return;
+  const candidates = ['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp8','video/webm'];
+  const mime = candidates.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+  recordedExt = mime.includes('mp4') ? 'mp4' : 'webm';
+  recChunks = [];
+  recorder = new MediaRecorder(camStream, mime ? {mimeType: mime, videoBitsPerSecond: 2500000} : {videoBitsPerSecond: 2500000});
+  recorder.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+  recorder.onstop = async () => {
+    clearInterval(recTimerId);
+    $('recBadge').classList.remove('on');
+    $('btnRec').disabled = !camStream;
+    $('btnStopRec').disabled = true;
+    const durS = (performance.now() - recStartMs) / 1000;
+    recordedBlob = new Blob(recChunks, {type: mime || 'video/webm'});
+    const ts = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+    const fname = `my_gestures_${ts}.${recordedExt}`;
+    $('btnDlVideo').disabled = false;
+    $('btnDlVideo').dataset.fname = fname;
+    $('recStatus').textContent = `录制完成（约 ${durS.toFixed(1)}s，${(recordedBlob.size/1024/1024).toFixed(2)} MB），已自动载入右侧标注区！`;
+    await loadBlobToAnnotator(recordedBlob, fname, durS);
+  };
+  recStartMs = performance.now();
+  recorder.start(250);
+  $('recBadge').classList.add('on');
+  $('btnRec').disabled = true;
+  $('btnStopRec').disabled = false;
+  recTimerId = setInterval(() => { $('recTimer').textContent = fmtClock(performance.now() - recStartMs); }, 100);
+  $('recStatus').textContent = '正在录制… 请依次做手势，动作之间自然停顿 1–2 秒。';
+};
+
+$('btnStopRec').onclick = () => { if (recorder && recorder.state === 'recording') recorder.stop(); };
+$('btnDlVideo').onclick = () => {
+  if (!recordedBlob) return;
+  const a = document.createElement('a');
+  const u = URL.createObjectURL(recordedBlob);
+  a.href = u; a.download = $('btnDlVideo').dataset.fname || `my_gestures.${recordedExt}`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(u), 2000);
+};
+$('fileVideo').onchange = async e => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  recordedBlob = f;
+  $('btnDlVideo').disabled = false;
+  $('btnDlVideo').dataset.fname = f.name;
+  await loadBlobToAnnotator(f, f.name);
+};
+
+annVideo.ontimeupdate = syncTimeUI;
+annVideo.onseeked = syncTimeUI;
+scrubber.oninput = () => jumpTo(Number(scrubber.value));
+$('speedSel').onchange = () => { annVideo.playbackRate = Number($('speedSel').value); };
+$('timeline').onclick = e => {
+  if (!durationS) return;
+  const r = $('timeline').getBoundingClientRect();
+  jumpTo(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * durationS);
+};
+$('btnPlay').onclick = () => { previewStopAt = null; if (annVideo.paused) annVideo.play(); else annVideo.pause(); };
+$('btnBack1').onclick = () => jumpTo((annVideo.currentTime || 0) - 1 / FPS_REF);
+$('btnFwd1').onclick = () => jumpTo((annVideo.currentTime || 0) + 1 / FPS_REF);
+$('btnBackBig').onclick = () => jumpTo((annVideo.currentTime || 0) - 0.5);
+$('btnFwdBig').onclick = () => jumpTo((annVideo.currentTime || 0) + 0.5);
+$('btnSetStart').onclick = () => { draftStart = annVideo.currentTime || 0; if (draftEnd !== null && draftEnd <= draftStart) draftEnd = null; updateDraftUI(); };
+$('btnSetEnd').onclick = () => { draftEnd = annVideo.currentTime || 0; updateDraftUI(); };
+$('btnPreviewSeg').onclick = () => { if (draftStart !== null && draftEnd !== null && draftEnd > draftStart) previewRange(draftStart, draftEnd); };
+
+function addCurrentSegment() {
+  if (!durationS || draftStart === null || draftEnd === null || draftEnd <= draftStart) return;
+  const sf = toFrame(draftStart), ef = Math.max(sf + 1, toFrame(draftEnd));
+  const overlap = segments.find(s => !(ef < s.start_frame || sf > s.end_frame));
+  const c = BY_ID[selectedClass];
+  segments.push({
+    class_id: c.id, code: c.code, label: c.name,
+    start_s: Number(draftStart.toFixed(4)), end_s: Number(draftEnd.toFixed(4)),
+    start_frame: sf, end_frame: ef, duration_s: Number((draftEnd - draftStart).toFixed(4))
+  });
+  draftStart = null; draftEnd = null;
+  saveLocal(); updateDraftUI(); renderSegments();
+  $('annMsg').innerHTML = overlap
+    ? `<span class="warn">已添加 ${c.code}（帧 ${sf}–${ef}），注意它与已有片段（${overlap.code} 帧 ${overlap.start_frame}–${overlap.end_frame}）存在重叠。</span>`
+    : `<span class="ok">已添加 ${c.code} ${c.name}（帧 ${sf}–${ef}，时长 ${((ef-sf+1)/FPS_REF).toFixed(2)}s）。</span>`;
+}
+$('btnAddSeg').onclick = addCurrentSegment;
+
+window.addEventListener('keydown', e => {
+  if (['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); $('btnPlay').click(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); (e.shiftKey ? $('btnBackBig') : $('btnBack1')).click(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); (e.shiftKey ? $('btnFwdBig') : $('btnFwd1')).click(); }
+  else if (e.key === 'a' || e.key === 'A') { e.preventDefault(); $('btnSetStart').click(); }
+  else if (e.key === 's' || e.key === 'S') { e.preventDefault(); $('btnSetEnd').click(); }
+  else if (e.key === 'p' || e.key === 'P') { e.preventDefault(); $('btnPreviewSeg').click(); }
+  else if (e.key === 'Enter' && !$('btnAddSeg').disabled) { e.preventDefault(); addCurrentSegment(); }
+  else if (/^[1-9]$/.test(e.key)) {
+    const found = CLASSES.find(c => c.key === e.key);
+    if (found) selectClass(found.id);
+  }
+});
+
+function downloadText(text, filename, type) {
+  const a = document.createElement('a');
+  const u = URL.createObjectURL(new Blob([text], {type}));
+  a.href = u; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 1500);
+}
+$('btnExportJson').onclick = () => {
+  const payload = {
+    video_name: videoName, video_file: $('btnDlVideo').dataset.fname || null,
+    fps_ref: FPS_REF, duration_s: Number(durationS.toFixed(4)), total_frames_30fps: toFrame(durationS),
+    coordinate_convention: 'unmirrored_raw_video', exported_at: new Date().toISOString(),
+    segments
+  };
+  downloadText(JSON.stringify(payload, null, 2), `${videoName}_annotations.json`, 'application/json');
+};
+$('btnExportTxt').onclick = () => {
+  const totalF = toFrame(durationS);
+  const sorted = [...segments].filter(s => s.class_id > 0).sort((a, b) => a.start_frame - b.start_frame);
+  const rows = []; let cur = 1;
+  for (const s of sorted) {
+    const st = Math.max(cur, s.start_frame), ed = Math.min(totalF, s.end_frame);
+    if (st > cur) rows.push(`0, ${cur}, ${st - 1}`);
+    if (ed >= st) { rows.push(`${s.class_id}, ${st}, ${ed}`); cur = ed + 1; }
+  }
+  if (cur <= totalF) rows.push(`0, ${cur}, ${totalF}`);
+  downloadText(rows.join('\n') + '\n', `${videoName}_ipn.txt`, 'text/plain');
+};
+$('btnClearSegs').onclick = () => { segments = []; saveLocal(); renderSegments(); };
+$('fileJson').onchange = async e => {
+  const f = e.target.files?.[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (Array.isArray(d.segments)) { segments = d.segments; saveLocal(); renderSegments(); $('annMsg').textContent = `已导入 ${segments.length} 段标注。`; }
+  } catch (err) { $('annMsg').textContent = '导入 JSON 失败：' + err; }
+  e.target.value = '';
+};
+
+let evalHands = null, evalSessions = {};
+async function seekEl(v, t) {
+  if (Math.abs(v.currentTime - t) < 1e-4 && v.readyState >= 2) return;
+  await new Promise((ok, no) => {
+    const timer = setTimeout(() => { clean(); no(new Error('seek timeout')); }, 5000);
+    const clean = () => { clearTimeout(timer); v.removeEventListener('seeked', ok); v.removeEventListener('error', onErr); };
+    const onErr = () => { clean(); no(new Error('video seek error')); };
+    v.addEventListener('seeked', () => { clean(); ok(); }, {once: true});
+    v.addEventListener('error', onErr, {once: true});
+    v.currentTime = t;
+  });
+}
+
+$('btnRunEval').onclick = async () => {
+  if (!videoUrl || !segments.length) return;
+  const kind = $('evalModel').value;
+  $('btnRunEval').disabled = true;
+  $('evalOut').textContent = '正在加载本地 MediaPipe 与 ONNX 模型…';
+  try {
+    ort.env.wasm.numThreads = 1;
+    ort.env.wasm.wasmPaths = new URL('./assets/ort/', location.href).href;
+    if (!evalSessions[kind]) {
+      const mfile = kind === 'm1' ? './models/m1_15fps_s2026.onnx' : './models/m0_15fps_s42.onnx';
+      evalSessions[kind] = await ort.InferenceSession.create(mfile, {executionProviders: ['wasm']});
+    }
+    if (!evalHands) {
+      evalHands = new Hands({locateFile: f => './assets/hands/' + f});
+      evalHands.setOptions({maxNumHands: 1, modelComplexity: 0, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5});
+    }
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.src = videoUrl;
+    await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(new Error('视频加载失败')); v.load(); });
+    const pipe = new PoseFeatures(kind === 'm1');
+    const gate = kind === 'm1' ? new DualGate() : new LegacyGate();
+    const hist = [], preds = [];
+    const totalSteps = Math.floor(durationS * 15);
+    let lastRes = null;
+    evalHands.onResults(r => { lastRes = r; });
+    if (evalHands.reset) evalHands.reset();
+
+    for (let i = 0; i <= totalSteps; i++) {
+      const t = i / 15;
+      await seekEl(v, Math.min(durationS, t));
+      lastRes = null;
+      await evalHands.send({image: v});
+      const pts = lastRes?.multiHandLandmarks?.[0] || null;
+      const raw = new Float32Array(42);
+      if (pts) for (let k = 0; k < 21; k++) { raw[2*k] = pts[k].x; raw[2*k+1] = pts[k].y; }
+      const feat = pipe.update(raw);
+      hist.push(feat); if (hist.length > 128) hist.shift();
+      const buf = new Float32Array(128 * 169);
+      hist.forEach((f, idx) => buf.set(f, (128 - hist.length + idx) * 169));
+      const out = await evalSessions[kind].run({pose: new ort.Tensor('float32', buf, [1, 128, 169])});
+      const logits = Array.from(out.logits.data), mx = Math.max(...logits);
+      const exps = logits.map(x => Math.exp(x - mx)), s = exps.reduce((a, b) => a + b, 0);
+      const probs = exps.map(x => x / s);
+      const frame = toFrame(t);
+      const ev = gate.update(probs, frame, feat[168]);
+      if (ev.triggered) preds.push({frame, t, class_id: ev.class_id, conf: ev.confidence});
+      if (i % 15 === 0) $('evalOut').textContent = `正在逐帧评测 (${kind.toUpperCase()})：${i}/${totalSteps} 帧（已触发 ${preds.length} 次）…`;
+    }
+
+    const gt = segments.filter(s => s.class_id > 0);
+    const matched = new Set(), hits = [], fps = [];
+    for (const p of preds) {
+      const cands = gt.map((g, idx) => ({g, idx, d: p.frame - g.start_frame}))
+        .filter(o => !matched.has(o.idx) && o.g.class_id === p.class_id && p.frame >= o.g.start_frame && p.frame <= o.g.end_frame + 18);
+      if (cands.length) {
+        cands.sort((a, b) => a.d - b.d);
+        matched.add(cands[0].idx);
+        hits.push({pred: p, gt: cands[0].g, lat_ms: Math.round(cands[0].d / 30 * 1000)});
+      } else {
+        fps.push(p);
+      }
+    }
+    const missed = gt.filter((_, idx) => !matched.has(idx));
+    const tp = hits.length, fp = fps.length, fn = missed.length;
+    const prec = tp / Math.max(1, tp + fp), rec = tp / Math.max(1, tp + fn);
+    const f1 = 2 * prec * rec / Math.max(1e-9, prec + rec);
+    const missStr = missed.map(g => `${g.code}(${g.start_s.toFixed(1)}s)`).join(', ') || '无';
+    const fpStr = fps.map(p => `${(BY_ID[p.class_id]?.code||p.class_id)}(${p.t.toFixed(1)}s)`).join(', ') || '无';
+    $('evalOut').innerHTML = `<b>${kind.toUpperCase()} 实测结果（容差+0.6s）：</b>` +
+      `TP=${tp} / GT=${gt.length} · FP=${fp} · FN=${fn} · <b>F1=${(100*f1).toFixed(1)}%</b>` +
+      `<br>漏检片段：${missStr}<br>误触发：${fpStr}`;
+  } catch (e) {
+    $('evalOut').textContent = '评测出错：' + e;
+  } finally {
+    $('btnRunEval').disabled = !(segments.length > 0 && durationS > 0);
+  }
+};
+
+buildClassButtons();
+renderChecklist();
+updateDraftUI();
+</script>
+</body>
+</html>

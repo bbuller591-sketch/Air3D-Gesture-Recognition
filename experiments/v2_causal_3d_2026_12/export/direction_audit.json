@@ -1,0 +1,17 @@
+{
+  "rows": [
+    {
+      "class_id": 7,
+      "events": 28,
+      "median_wrist_dx": 0.19857169687747955,
+      "positive": 27
+    },
+    {
+      "class_id": 8,
+      "events": 28,
+      "median_wrist_dx": -0.09790121018886566,
+      "positive": 1
+    }
+  ],
+  "policy": "Raw unmirrored RGB is always fed to model; CSS mirror affects preview and pointer only. Class mapping preserved from labels."
+}
